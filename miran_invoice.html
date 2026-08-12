@@ -1,0 +1,655 @@
+<!DOCTYPE html>
+<html lang="az">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<title>MİRAN MMC — Qiymət Təklifi (Redaktə Olunan)</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600;700&family=Rubik:wght@300;400;500;700&display=swap');
+:root{--or:#f4570a;--bk:#0d0d0d;--bg:#f5f7fa;--card:#ffffff;--text:#1a1a1a;--border:#e0e0e0;--shadow:rgba(0,0,0,0.08);--grad1:#f4570a;--grad2:#ff8c42}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:var(--bg);font-family:'Rubik','Segoe UI',Arial,sans-serif;color:var(--text);padding-bottom:24px;transition:background 0.3s}
+button,[contenteditable="true"]{touch-action:manipulation}
+/* ---------- panel alətləri ---------- */
+.toolbar{max-width:1000px;margin:0 auto;display:flex;gap:10px;align-items:center;padding:12px 16px;flex-wrap:wrap;
+  position:sticky;top:0;z-index:100;background:linear-gradient(135deg,var(--bk) 0%,#1a1a1a 100%);box-shadow:0 4px 16px rgba(0,0,0,0.15);border-radius:0 0 16px 16px}
+.toolbar button{border:none;border-radius:10px;padding:12px 16px;font-size:13px;cursor:pointer;font-family:inherit;font-weight:500;transition:all 0.2s;display:flex;align-items:center;gap:6px}
+.toolbar button:hover{transform:translateY(-2px);box-shadow:0 4px 12px rgba(0,0,0,0.2)}
+#btnPrint{background:linear-gradient(135deg,var(--grad1),var(--grad2));color:#fff}
+#btnSave{background:#2ecc71;color:#fff}
+#btnReset{background:#e74c3c;color:#fff}
+#btnExport{background:#3498db;color:#fff}
+#btnDark{background:#9b59b6;color:#fff}
+#btnClearTotals{background:#f39c12;color:#fff}
+.hint{color:#bdc3c7;font-size:12px;margin-left:8px;font-style:italic}
+/* ---------- vərəq ---------- */
+.sheet{width:100%;max-width:1000px;margin:20px auto;background:var(--card);box-shadow:0 8px 32px var(--shadow);border-radius:12px;overflow:hidden}
+[contenteditable="true"]{border-radius:4px;min-width:10px;transition:all 0.2s}
+[contenteditable="true"]:hover{outline:1px dashed var(--or);outline-offset:2px;cursor:text;background:rgba(244,87,10,0.03)}
+[contenteditable="true"]:focus{outline:2px solid var(--or);outline-offset:2px;background:#fff7f2;box-shadow:0 0 0 4px rgba(244,87,10,0.1)}
+/* ---------- başlıq ---------- */
+.top{display:flex;border-bottom:3px solid var(--bk);background:linear-gradient(180deg,#fafafa,#fff)}
+.brand{flex:1;display:flex;gap:20px;padding:24px 28px;align-items:center}
+.logo svg{width:96px;height:106px;display:block;filter:drop-shadow(0 2px 4px rgba(0,0,0,0.1))}
+.brand-text{border-left:4px solid var(--or);padding-left:20px}
+.brand-text h1{font-family:Oswald;font-size:48px;margin:0;letter-spacing:4px;background:linear-gradient(135deg,var(--bk),#333);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.brand-text .sub{color:var(--or);font-family:Oswald;font-size:22px;letter-spacing:2px;margin-top:4px;font-weight:600}
+.tag{display:inline-block;background:linear-gradient(135deg,var(--bk),#333);color:#fff;font-size:11px;padding:6px 12px;margin-top:10px;letter-spacing:1px;border-radius:4px;font-weight:500}
+.quote{width:320px;background:linear-gradient(135deg,var(--bk),#2a2a2a);color:#fff;clip-path:polygon(20% 0,100% 0,100% 100%,0 100%);padding:18px 24px 16px 52px;text-align:right;position:relative}
+.quote::before{content:'';position:absolute;top:0;left:0;width:100%;height:100%;background:linear-gradient(45deg,transparent 40%,rgba(244,87,10,0.1));pointer-events:none}
+.q-title{font-family:Oswald;font-size:22px;letter-spacing:2px;display:inline-block;border-bottom:3px solid var(--or);padding-bottom:6px;font-weight:700}
+.q-num-label{margin-top:10px;font-size:14px;opacity:0.9}
+.q-num{color:var(--or);font-family:Oswald;font-size:38px;font-weight:700;letter-spacing:4px;line-height:1.1;text-shadow:0 2px 4px rgba(0,0,0,0.3)}
+.q-date{display:flex;gap:10px;justify-content:flex-end;align-items:center;font-size:14px;margin-top:8px;opacity:0.9}
+.q-date svg{width:24px;height:24px;fill:var(--or)}
+/* ---------- əlaqələr ---------- */
+.contacts{display:grid;grid-template-columns:1.25fr 1fr 1fr 1fr;gap:16px;padding:18px 28px;border-bottom:3px solid var(--bk);background:#fafafa}
+.citem{display:flex;gap:12px;transition:transform 0.2s}
+.citem:hover{transform:translateX(4px)}
+.cico{width:40px;height:40px;background:linear-gradient(135deg,var(--bk),#333);border-radius:50%;flex:none;display:flex;align-items:center;justify-content:center;box-shadow:0 2px 8px rgba(0,0,0,0.15)}
+.cico svg{width:20px;height:20px;fill:var(--or)}
+.clabel{font-size:13px;font-weight:600;margin-bottom:6px;color:var(--bk)}
+.clines span{display:block;font-size:13px;line-height:1.6;color:#555}
+/* ---------- bloklar ---------- */
+.blocks{display:grid;grid-template-columns:1fr 1fr;gap:32px;padding:24px 28px;background:linear-gradient(180deg,#fff,#f9f9f9)}
+.block{border:1px solid var(--border);border-radius:12px;overflow:hidden;background:#fff;box-shadow:0 2px 12px rgba(0,0,0,0.05);transition:box-shadow 0.2s}
+.block:hover{box-shadow:0 4px 20px rgba(0,0,0,0.1)}
+.bhead{display:flex;align-items:center;gap:12px;padding:12px 18px;color:#fff;font-family:Oswald;letter-spacing:1px;font-size:16px;font-weight:600}
+.bhead.black{background:linear-gradient(135deg,var(--bk),#333)}.bhead.orange{background:linear-gradient(135deg,var(--grad1),var(--grad2))}
+.bhead svg{width:22px;height:22px;fill:#fff}
+.bbody{padding:18px 18px 12px}
+.frow{display:flex;align-items:baseline;gap:8px;margin-bottom:18px;position:relative;padding-right:20px;transition:background 0.2s;padding:4px 8px;border-radius:6px}
+.frow:hover{background:rgba(244,87,10,0.05)}
+.flabel{font-size:14px;white-space:nowrap;font-weight:500;color:#555;min-width:120px}
+.fval{flex:1;border-bottom:2px solid #ddd;font-size:14px;min-height:22px;padding:2px 6px;font-weight:500;transition:border-color 0.2s}
+.fval:hover{border-bottom-color:var(--or)}
+.fval:focus{border-bottom-color:var(--or);background:#fff7f2}
+.fval:empty::before{content:"\00a0";opacity:0.4}
+.delfield{position:absolute;right:0;top:50%;transform:translateY(-50%);background:linear-gradient(135deg,#e74c3c,#c0392b);color:#fff;border:none;border-radius:50%;width:24px;height:24px;font-size:14px;line-height:1;cursor:pointer;opacity:0;transition:all 0.2s;display:flex;align-items:center;justify-content:center;font-weight:bold}
+.frow:hover .delfield{opacity:1}
+.delfield:hover{transform:translateY(-50%) scale(1.1)}
+.addfield{background:linear-gradient(135deg,#ecf0f1,#bdc3c7);border:none;color:#555;border-radius:8px;padding:8px 16px;font-size:12px;cursor:pointer;margin-bottom:12px;font-weight:500;transition:all 0.2s;display:flex;align-items:center;gap:6px}
+.addfield:hover{background:linear-gradient(135deg,var(--grad1),var(--grad2));color:#fff;transform:translateX(4px)}
+/* ---------- cədvəl ---------- */
+.tablewrap{padding:0 28px;background:#fff}
+table{width:100%;border-collapse:collapse;font-size:13.5px;overflow:hidden;border-radius:8px}
+thead th{background:linear-gradient(135deg,var(--bk),#333);color:#fff;font-family:Oswald;font-weight:600;letter-spacing:0.5px;font-size:13px;padding:12px 8px;border:1px solid var(--bk);text-transform:uppercase}
+tbody td{border:1px solid #ddd;padding:10px 8px;background:#fff;transition:background 0.15s}
+tbody tr:hover td{background:#fff7f2}
+tbody tr:nth-child(even) td{background:#f8f9fa}
+tbody tr:nth-child(even):hover td{background:#fff3ec}
+td.num{text-align:center;width:40px;font-weight:600;color:var(--or)}
+td.qty{text-align:center;width:80px}
+td.unit{text-align:center;width:80px}
+td.price{text-align:center;width:100px}
+td.sum{text-align:center;width:100px;font-weight:600;color:var(--bk)}
+td.rowdel{width:36px;border:none;background:none!important;text-align:center}
+td.rowdel button{background:linear-gradient(135deg,#e74c3c,#c0392b);color:#fff;border:none;border-radius:6px;width:26px;height:26px;line-height:1;cursor:pointer;opacity:0;transition:all 0.2s;font-size:16px;font-weight:bold}
+tr:hover td.rowdel button{opacity:1}
+td.rowdel button:hover{transform:scale(1.15)}
+.addrow-wrap{padding:12px 28px;background:linear-gradient(180deg,#fff,#f5f5f5)}
+.addrow{background:linear-gradient(135deg,var(--grad1),var(--grad2));border:none;color:#fff;border-radius:8px;padding:10px 20px;font-size:13px;cursor:pointer;font-weight:500;transition:all 0.2s;display:flex;align-items:center;gap:8px}
+.addrow:hover{transform:translateY(-2px);box-shadow:0 4px 12px rgba(244,87,10,0.3)}
+/* ---------- altbilgi ---------- */
+.footer{display:grid;grid-template-columns:1.1fr auto 1.2fr;gap:24px;padding:8px 28px 20px;background:linear-gradient(180deg,#f9f9f9,#fff)}
+.note{border:2px solid var(--border);border-radius:12px;padding:16px 18px;background:#fff;box-shadow:0 2px 12px rgba(0,0,0,0.05)}
+.note h4{color:var(--or);margin:0 0 12px;font-family:Oswald;letter-spacing:1px;display:flex;gap:10px;align-items:center;font-size:16px;font-weight:700}
+.note h4 svg{width:20px;height:20px;fill:var(--or)}
+.note .ntext{font-size:14px;border-bottom:2px dotted #bbb;display:block;padding-bottom:6px;margin-bottom:8px;font-weight:500}
+.note .ntotal{font-weight:700;font-size:16px;color:var(--bk);display:block}
+.stamp svg{width:160px;height:160px;display:block;margin:auto;filter:drop-shadow(0 2px 8px rgba(0,0,0,0.1))}
+.totals{border:2px solid var(--border);border-radius:12px;overflow:hidden;background:#fff;box-shadow:0 2px 12px rgba(0,0,0,0.05)}
+.trow{display:flex;justify-content:space-between;align-items:center;padding:12px 18px;border-bottom:1px solid #eee;font-weight:600;font-size:14.5px;gap:12px;transition:background 0.15s}
+.trow:hover{background:#f8f9fa}
+.trow .tval{font-weight:700;text-align:right;min-width:100px}
+.trow.final{background:linear-gradient(135deg,var(--grad1),var(--grad2));color:#fff;font-family:Oswald;font-size:18px;letter-spacing:1px;border-bottom:none;margin-top:auto;text-transform:uppercase}
+.trow.final .tval{font-size:20px}
+/* ---------- aşağı zolaq ---------- */
+.bottom{background:linear-gradient(135deg,var(--bk),#2a2a2a);color:#fff;display:flex;align-items:center;gap:20px;padding:14px 28px;font-size:13.5px;flex-wrap:wrap;border-radius:0 0 12px 12px}
+.b-title{font-family:Oswald;letter-spacing:1px;font-size:16px;font-weight:600}
+.soc{display:flex;align-items:center;gap:10px;border-left:2px solid #444;padding-left:20px;transition:opacity 0.2s}
+.soc:hover{opacity:0.8}
+.soc svg{width:20px;height:20px;fill:#fff}
+.soc .hnd{display:flex;flex-direction:column;font-size:12px}
+.soc .hnd span:first-child{opacity:0.7;font-size:10px}
+.b-right{margin-left:auto;color:var(--or);font-style:italic;text-align:right;font-size:13px;line-height:1.5}
+.b-right svg{width:22px;height:22px;fill:var(--or);vertical-align:middle}
+/* ---------- toxunma ekranları ---------- */
+@media (hover:none){
+  .delfield,td.rowdel button{opacity:1}
+}
+/* ---------- planşet ---------- */
+@media (max-width:860px){
+  .blocks{grid-template-columns:1fr;gap:20px}
+  .footer{grid-template-columns:1fr;gap:16px}
+  .contacts{grid-template-columns:1fr 1fr}
+  .quote{width:auto;clip-path:polygon(10% 0,100% 0,100% 100%,0 100%);padding:16px 20px 16px 40px}
+}
+/* ---------- telefon ---------- */
+@media (max-width:720px){
+  .toolbar{padding:10px 12px;border-radius:0 0 12px 12px}
+  .toolbar button{flex:1 1 45%;padding:12px 10px;font-size:12px}
+  .toolbar button span:last-child{display:none}
+  .hint{display:none}
+  .sheet{margin:12px auto;border-radius:8px}
+  .top{flex-direction:column}
+  .brand{padding:16px 18px;flex-direction:column;text-align:center}
+  .brand-text{border-left:none;border-top:4px solid var(--or);padding-left:0;padding-top:16px}
+  .logo svg{width:72px;height:80px}
+  .brand-text h1{font-size:34px;letter-spacing:3px}
+  .brand-text .sub{font-size:18px}
+  .quote{width:auto;clip-path:polygon(10% 0,100% 0,100% 100%,0 100%);padding:14px 18px 14px 40px}
+  .q-num{font-size:32px}
+  .contacts{padding:14px 18px;gap:12px}
+  .blocks{padding:18px}
+  .tablewrap{padding:0 14px;overflow-x:auto;-webkit-overflow-scrolling:touch}
+  table{min-width:650px}
+  .addrow-wrap{padding:12px 18px}
+  .addrow{width:100%;justify-content:center}
+  .footer{padding:8px 18px 18px}
+  .stamp svg{width:140px;height:140px}
+  .bottom{padding:12px 18px;gap:12px}
+  .soc{border-left:none;padding-left:0}
+  .b-right{margin-left:0;width:100%;text-align:left}
+  [contenteditable="true"]{font-size:16px}
+}
+@media (max-width:480px){
+  .contacts{grid-template-columns:1fr}
+  .toolbar button{flex:1 1 100%}
+}
+/* ---------- çap (həmişə A4 formatında) ---------- */
+@media print{
+  @page{size:A4;margin:10mm}
+  body{background:#fff;margin:0;padding:0}
+  .toolbar,.no-print{display:none!important}
+  .sheet{width:auto;max-width:none;margin:0;box-shadow:none;border-radius:0}
+  .top{flex-direction:row}
+  .quote{width:320px;clip-path:polygon(20% 0,100% 0,100% 100%,0 100%)}
+  .contacts{grid-template-columns:1.25fr 1fr 1fr 1fr}
+  .blocks{grid-template-columns:1fr 1fr;gap:28px}
+  .footer{grid-template-columns:1.1fr auto 1.2fr}
+  .tablewrap{overflow:visible}
+  table{min-width:0}
+  [contenteditable="true"]{font-size:inherit;outline:none;background:none}
+  *{-webkit-print-color-adjust:exact;print-color-adjust:exact;box-shadow:none!important}
+  .toolbar,.no-print,.addrow,.addfield,.delfield,td.rowdel{display:none!important}
+}
+/* ---------- qaranlıq rejim ---------- */
+body.dark-mode{--bg:#1a1a2e;--card:#16213e;--text:#eaeaea;--border:#2a2a4a;--shadow:rgba(0,0,0,0.3)}
+body.dark-mode .top{background:linear-gradient(180deg,#16213e,#0f3460)}
+body.dark-mode .contacts{background:#0f3460;border-bottom-color:#e94560}
+body.dark-mode .clabel{color:#eaeaea}
+body.dark-mode .clines span{color:#b0b0b0}
+body.dark-mode .blocks{background:linear-gradient(180deg,#16213e,#0f3460)}
+body.dark-mode .block{background:#1a1a2e;border-color:#2a2a4a}
+body.dark-mode tbody td{background:#16213e;border-color:#2a2a4a;color:#eaeaea}
+body.dark-mode tbody tr:nth-child(even) td{background:#0f3460}
+body.dark-mode tbody tr:hover td{background:#1a1a2e}
+body.dark-mode tbody tr:nth-child(even):hover td{background:#16213e}
+body.dark-mode .tablewrap{background:#16213e}
+body.dark-mode .addrow-wrap{background:linear-gradient(180deg,#16213e,#0f3460)}
+body.dark-mode .footer{background:linear-gradient(180deg,#0f3460,#16213e)}
+body.dark-mode .note{background:#1a1a2e;border-color:#2a2a4a}
+body.dark-mode .totals{background:#1a1a2e;border-color:#2a2a4a}
+body.dark-mode .trow{border-color:#2a2a4a}
+body.dark-mode .trow:hover{background:#0f3460}
+body.dark-mode .stamp svg{filter:drop-shadow(0 2px 8px rgba(255,255,255,0.1))}
+body.dark-mode [contenteditable="true"]:focus{background:#0f3460}
+</style>
+</head>
+<body>
+
+<div class="toolbar no-print">
+  <button id="btnPrint"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M19 8H5a3 3 0 0 0-3 3v6h4v4h12v-4h4v-6a3 3 0 0 0-3-3zm-3 11H8v-5h8v5zm3-12V3H5v4H3V7a1 1 0 0 1 1-1h16a1 1 0 0 1 1 1v4h-2z"/></svg><span>Çap / PDF</span></button>
+  <button id="btnSave"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M17 3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V7l-4-4zm-5 16c-1.66 0-3-1.34-3-3s1.34-3 3-3 3 1.34 3 3-1.34 3-3 3zm3-10H5V5h10v4z"/></svg><span>Saxla</span></button>
+  <button id="btnExport"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8l-6-6zM6 20V4h7v5h5v11H6z"/><path d="M12 12l-4 4h3v4h2v-4h3z"/></svg><span>Excel</span></button>
+  <button id="btnDark"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 3a9 9 0 1 0 9 9c0-.46-.04-.92-.1-1.36a5.389 5.389 0 0 1-4.4 2.26 5.403 5.403 0 0 1-3.14-9.8c-.44-.06-.9-.1-1.36-.1z"/></svg><span>Rejim</span></button>
+  <button id="btnClearTotals"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg><span>Sıfırla</span></button>
+  <button id="btnReset"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M17.65 6.35A7.958 7.958 0 0 0 12 4c-4.42 0-7.99 3.58-7.99 8s3.57 8 7.99 8c3.73 0 6.84-2.55 7.73-6h-2.08A5.99 5.99 0 0 1 12 18c-3.31 0-6-2.69-6-6s2.69-6 6-6c1.66 0 3.14.69 4.22 1.78L13 11h7V4l-2.35 2.35z"/></svg><span>Sıfırla</span></button>
+  <span class="hint" id="saveHint">✓ Mətni redaktə etmək üçün klikləyin. Sətir/sahə üzərinə gəldikdə «×» düyməsi görünəcək.</span>
+</div>
+
+<div class="sheet" id="invoice">
+
+  <!-- BAŞLIQ -->
+  <header class="top">
+    <div class="brand">
+      <div class="logo">
+        <svg viewBox="0 0 120 120">
+          <defs>
+            <linearGradient id="logoGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" style="stop-color:#f4570a"/>
+              <stop offset="100%" style="stop-color:#ff8c42"/>
+            </linearGradient>
+          </defs>
+          <path fill="url(#logoGrad)" d="M14 108 V26 L34 12 L60 46 L86 12 L106 26 V108 H84 V52 L60 84 L36 52 V108 Z"/>
+          <path fill="#fff" stroke="url(#logoGrad)" stroke-width="5" d="M66 6 L42 62 h14 L50 114 L82 54 H66 Z"/>
+        </svg>
+      </div>
+      <div class="brand-text">
+        <h1 contenteditable="true">MİRAN MMC</h1>
+        <div class="sub" contenteditable="true">8-Cİ TİCARƏT MƏRKƏZİ</div>
+        <div class="tag"><span contenteditable="true">ELEKTRİK MATERİALLARININ TOPDAN VƏ PƏRƏKƏNDƏ SATIŞI</span></div>
+      </div>
+    </div>
+    <div class="quote">
+      <div class="q-title" contenteditable="true">QİYMƏT TƏKLİFİ</div>
+      <div class="q-num-label" contenteditable="true">Qaimə №</div>
+      <div class="q-num" contenteditable="true" data-sync="invno">000459</div>
+      <div class="q-date">
+        <svg viewBox="0 0 24 24"><path d="M7 2v3H5a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2V2h-2v3H9V2H7zm-2 7h14v10H5V9z"/></svg>
+        <div><span contenteditable="true">Tarix:</span> <span contenteditable="true" data-sync="invdate">09.08.2025</span></div>
+      </div>
+    </div>
+  </header>
+
+  <!-- ƏLAQƏLƏR -->
+  <section class="contacts">
+    <div class="citem"><div class="cico"><svg viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5A2.5 2.5 0 1 1 14.5 9 2.5 2.5 0 0 1 12 11.5z"/></svg></div>
+      <div><div class="clabel" contenteditable="true">Ünvan:</div><div class="clines"><span contenteditable="true">Bakı şəhəri,</span><span contenteditable="true">8-ci Ticarət Mərkəzi</span></div></div></div>
+    <div class="citem"><div class="cico"><svg viewBox="0 0 24 24"><path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></svg></div>
+      <div><div class="clabel" contenteditable="true">Telefon:</div><div class="clines"><span contenteditable="true">051 420 41 41</span><span contenteditable="true">050 884 00 49</span><span contenteditable="true">050 471 84 06</span></div></div></div>
+    <div class="citem"><div class="cico"><svg viewBox="0 0 24 24"><path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg></div>
+      <div><div class="clabel" contenteditable="true">E-mail:</div><div class="clines"><span contenteditable="true">miranmmc@gmail.com</span></div></div></div>
+    <div class="citem"><div class="cico"><svg viewBox="0 0 24 24"><path d="M7 2h10a5 5 0 0 1 5 5v10a5 5 0 0 1-5 5H7a5 5 0 0 1-5-5V7a5 5 0 0 1 5-5zm10 2H7a3 3 0 0 0-3 3v10a3 3 0 0 0 3 3h10a3 3 0 0 0 3-3V7a3 3 0 0 0-3-3zm-5 3.5A4.5 4.5 0 1 1 7.5 12 4.5 4.5 0 0 1 12 7.5zm0 2A2.5 2.5 0 1 0 14.5 12 2.5 2.5 0 0 0 12 9.5zM17.8 6.2a1 1 0 1 1-1 1 1 1 0 0 1 1-1z"/></svg></div>
+      <div><div class="clabel" contenteditable="true">Sosial Media:</div><div class="clines"><span contenteditable="true">@miran_mmc</span></div></div></div>
+  </section>
+
+  <!-- MƏLUMAT BLOKLARI -->
+  <section class="blocks">
+    <div class="block">
+      <div class="bhead black"><svg viewBox="0 0 24 24"><path d="M12 12a4 4 0 1 0-4-4 4 4 0 0 0 4 4zm0 2c-4 0-7 2-7 4.5V20h14v-1.5c0-2.5-3-4.5-7-4.5z"/></svg><span contenteditable="true">MÜŞTƏRİ MƏLUMATLARI</span></div>
+      <div class="bbody">
+        <div class="frow"><span class="flabel" contenteditable="true">Ad / Şirkət Adı:</span><span class="fval" contenteditable="true">Müştəri sifarişi</span><button class="delfield no-print" title="Sahəni sil">×</button></div>
+        <div class="frow"><span class="flabel" contenteditable="true">Ünvan:</span><span class="fval" contenteditable="true"></span><button class="delfield no-print" title="Sahəni sil">×</button></div>
+        <div class="frow"><span class="flabel" contenteditable="true">Telefon:</span><span class="fval" contenteditable="true"></span><button class="delfield no-print" title="Sahəni sil">×</button></div>
+        <div class="frow"><span class="flabel" contenteditable="true">VÖEN:</span><span class="fval" contenteditable="true">— — — — — — —</span><button class="delfield no-print" title="Sahəni sil">×</button></div>
+        <button class="addfield no-print"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M19 13h-6v6h-2v-6H5v-2h6V5h2v6h6v2z"/></svg>+ Sahə əlavə et</button>
+      </div>
+    </div>
+    <div class="block">
+      <div class="bhead orange"><svg viewBox="0 0 24 24"><path d="M12 12a4 4 0 1 0-4-4 4 4 0 0 0 4 4zm0 2c-4 0-7 2-7 4.5V20h14v-1.5c0-2.5-3-4.5-7-4.5z"/></svg><span contenteditable="true">ƏLAVƏ MƏLUMAT</span></div>
+      <div class="bbody">
+        <div class="frow"><span class="flabel" contenteditable="true">Ödəniş növü:</span><span class="fval" contenteditable="true">Nağd / Köçürmə</span><button class="delfield no-print" title="Sahəni sil">×</button></div>
+        <div class="frow"><span class="flabel" contenteditable="true">Çatdırılma:</span><span class="fval" contenteditable="true">Daxildir</span><button class="delfield no-print" title="Sahəni sil">×</button></div>
+        <div class="frow"><span class="flabel" contenteditable="true">Seri:</span><span class="fval" contenteditable="true">AA</span><button class="delfield no-print" title="Sahəni sil">×</button></div>
+        <div class="frow"><span class="flabel" contenteditable="true">Qaimə tarixi:</span><span class="fval" contenteditable="true" data-sync="invdate">09.08.2025</span><button class="delfield no-print" title="Sahəni sil">×</button></div>
+        <div class="frow"><span class="flabel" contenteditable="true">Qaimə nömrəsi:</span><span class="fval" contenteditable="true" data-sync="invno">000459</span><button class="delfield no-print" title="Sahəni sil">×</button></div>
+        <div class="frow"><span class="flabel" contenteditable="true">Müştəri kodu:</span><span class="fval" contenteditable="true">459</span><button class="delfield no-print" title="Sahəni sil">×</button></div>
+        <button class="addfield no-print"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M19 13h-6v6h-2v-6H5v-2h6V5h2v6h6v2z"/></svg>+ Sahə əlavə et</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- CƏDVƏL -->
+  <div class="tablewrap">
+    <table>
+      <thead><tr>
+        <th style="width:40px">№</th><th>MƏHSULUN ADI</th><th style="width:80px">MİQDAR</th><th style="width:80px">BİRİM</th><th style="width:100px">QİYMƏT (AZN)</th><th style="width:100px">CƏMİ (AZN)</th><th class="no-print" style="width:36px"></th>
+      </tr></thead>
+      <tbody id="rows"></tbody>
+    </table>
+  </div>
+  <div class="addrow-wrap"><button class="addrow no-print"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M19 13h-6v6h-2v-6H5v-2h6V5h2v6h6v2z"/></svg>+ Yeni məhsul əlavə et</button></div>
+
+  <!-- ALTBİLGİ -->
+  <section class="footer">
+    <div class="note">
+      <h4><svg viewBox="0 0 24 24"><path d="M4 3h16a1 1 0 0 1 1 1v16a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1zm2 4v2h12V7zm0 4v2h12v-2zm0 4v2h8v-2z"/></svg><span contenteditable="true">QEYD:</span></h4>
+      <span class="ntext" contenteditable="true">Çatdırılma daxil — ümumi məbləğ:</span>
+      <span class="ntotal" id="noteTotal">0.00 AZN</span>
+    </div>
+    <div class="stamp">
+      <svg viewBox="0 0 200 200">
+        <defs>
+          <path id="arcT" d="M32,100 A68,68 0 0 1 168,100"/>
+          <path id="arcB" d="M26,100 A74,74 0 0 0 174,100"/>
+        </defs>
+        <circle cx="100" cy="100" r="96" fill="none" stroke="#111" stroke-width="3"/>
+        <circle cx="100" cy="100" r="58" fill="none" stroke="#111" stroke-width="2"/>
+        <text fill="#111" font-family="Oswald,Arial" font-size="21" font-weight="700" letter-spacing="4"><textPath href="#arcT" startOffset="50%" text-anchor="middle">MİRAN MMC</textPath></text>
+        <text fill="#111" font-family="Oswald,Arial" font-size="12.5" letter-spacing="2"><textPath href="#arcB" startOffset="50%" text-anchor="middle">8-Cİ TİCARƏT MƏRKƏZİ</textPath></text>
+        <text x="14" y="106" font-size="16" fill="#111">★</text><text x="172" y="106" font-size="16" fill="#111">★</text>
+        <g transform="translate(70,68) scale(0.5)">
+          <path fill="#111" d="M14 108 V26 L34 12 L60 46 L86 12 L106 26 V108 H84 V52 L60 84 L36 52 V108 Z"/>
+          <path fill="#111" d="M66 6 L42 62 h14 L50 114 L82 54 H66 Z"/>
+        </g>
+      </svg>
+    </div>
+    <div class="totals">
+      <div class="trow"><span contenteditable="true">ARA MƏBLƏĞ:</span><span class="tval" id="araTot">0.00 AZN</span></div>
+      <div class="trow"><span contenteditable="true">ƏLAVƏ:</span><span class="tval" id="elave" contenteditable="true" inputmode="decimal">0.00</span>&nbsp;AZN</div>
+      <div class="trow"><span contenteditable="true">ENDİRİM:</span><span class="tval" id="endirim" contenteditable="true" inputmode="decimal">0.00</span>&nbsp;AZN</div>
+      <div class="trow final"><span contenteditable="true">YEKUN MƏBLƏĞ:</span><span id="yekunTot">0.00 AZN</span></div>
+    </div>
+  </section>
+
+  <!-- AŞAĞI ZOLAQ -->
+  <footer class="bottom">
+    <span class="b-title" contenteditable="true">BİZİ İZLƏYİN →</span>
+    <span class="soc"><svg viewBox="0 0 24 24"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5 20.1a6.34 6.34 0 0 0 10.86-4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1-.1z"/></svg>
+      <span class="hnd"><span contenteditable="true">TikTok</span><span contenteditable="true">@miran_mmc</span></span></span>
+    <span class="soc"><svg viewBox="0 0 24 24" style="fill:#f4570a"><path d="M7 2h10a5 5 0 0 1 5 5v10a5 5 0 0 1-5 5H7a5 5 0 0 1-5-5V7a5 5 0 0 1 5-5zm10 2H7a3 3 0 0 0-3 3v10a3 3 0 0 0 3 3h10a3 3 0 0 0 3-3V7a3 3 0 0 0-3-3zm-5 3.5A4.5 4.5 0 1 1 7.5 12 4.5 4.5 0 0 1 12 7.5zm0 2A2.5 2.5 0 1 0 14.5 12 2.5 2.5 0 0 0 12 9.5zM17.8 6.2a1 1 0 1 1-1 1 1 1 0 0 1 1-1z"/></svg>
+      <span class="hnd"><span contenteditable="true">Instagram</span><span contenteditable="true">@miran_mmc</span></span></span>
+    <span class="b-right"><span contenteditable="true">Bizimlə əlaqədə olduğunuz üçün</span><br><b contenteditable="true">TƏŞƏKKÜRLƏR!</b> <svg viewBox="0 0 24 24"><path d="M12 21s-8-5.3-8-11a4.6 4.6 0 0 1 8-3.1A4.6 4.6 0 0 1 20 10c0 5.7-8 11-8 11z"/></svg></span>
+  </footer>
+</div>
+
+<script>
+(function(){
+  var KEY='miran_invoice_v2';
+  var invoice=document.getElementById('invoice'), tbody=document.getElementById('rows');
+  var DEFAULTS=[
+    ["Avtomat 3F (3x40)","1","ədəd","95.00"],
+    ["Avtomat 1F (1x40)","3","ədəd","19.00"],
+    ["Avtomat 1F (1x25)","2","ədəd","13.00"],
+    ["Dərqi 1F","1","ədəd","25.00"],
+    ["Dərqi 3F","1","ədəd","35.00"],
+    ["Rele (12V)","2","ədəd","18.00"],
+    ["Rele 3F 63A","1","ədəd","145.00"],
+    ["Kanal (Setka)","1","metr","18.00"],
+    ["Probka surup","30","ədəd","0.10"],
+    ["Samorez 3x25","100","ədəd","0.05"],
+    ["Zajim 2.5mm","2","packa","4.00"],
+    ["Kabel 2x6","16","metr","7.00"],
+    ["Kabel 4x16","2","metr","27.50"],
+    ["Şnur 1x10","6","metr","5.00"],
+    ["Poli 400x600","1","ədəd","135.00"],
+    ["Montaj xidməti","1","ədəd","20.00"]
+  ];
+  
+  function parseNum(s){
+    if(!s) return 0;
+    s=(s||'').toString().replace(/\s/g,'').replace(',','.').replace(/AZN/gi,'').trim();
+    if(!s) return 0;
+    // Allow basic arithmetic expressions
+    if(/[+\-*/()]/.test(s)){
+      try{
+        var v=Function('"use strict";return('+s+')')();
+        return isFinite(v)?v:NaN;
+      }catch(e){return NaN;}
+    }
+    var num=parseFloat(s);
+    return isNaN(num)?0:num;
+  }
+  
+  function fmt(v){
+    return (Math.round(v*100)/100).toFixed(2);
+  }
+  
+  function getCurrentDate(){
+    var d=new Date();
+    var day=('0'+d.getDate()).slice(-2);
+    var month=('0'+(d.getMonth()+1)).slice(-2);
+    var year=d.getFullYear();
+    return day+'.'+month+'.'+year;
+  }
+  
+  function addRow(d, insertAfter){
+    var tr=document.createElement('tr');
+    tr.innerHTML='<td class="num"></td>'+
+      '<td class="name" contenteditable="true">'+(d[0]||'Yeni məhsul')+'</td>'+
+      '<td class="qty" contenteditable="true" inputmode="decimal">'+(d[1]||'1')+'</td>'+
+      '<td class="unit" contenteditable="true">'+(d[2]||'ədəd')+'</td>'+
+      '<td class="price" contenteditable="true" inputmode="decimal">'+(d[3]||'0.00')+'</td>'+
+      '<td class="sum"></td>'+
+      '<td class="rowdel no-print"><button title="Sətiri sil">×</button></td>';
+    
+    if(insertAfter && insertAfter.nextSibling){
+      tbody.insertBefore(tr, insertAfter.nextSibling);
+    }else if(insertAfter){
+      tbody.appendChild(tr);
+    }else{
+      tbody.appendChild(tr);
+    }
+    return tr;
+  }
+  
+  function duplicateRow(btn){
+    var tr=btn.closest('tr');
+    var data=[
+      tr.querySelector('.name').textContent,
+      tr.querySelector('.qty').textContent,
+      tr.querySelector('.unit').textContent,
+      tr.querySelector('.price').textContent
+    ];
+    var newTr=addRow(data, tr);
+    recalc();
+    scheduleSave();
+  }
+  
+  function recalc(){
+    var ara=0;
+    tbody.querySelectorAll('tr').forEach(function(tr,i){
+      tr.querySelector('.num').textContent=i+1;
+      var q=parseNum(tr.querySelector('.qty').textContent);
+      var p=parseNum(tr.querySelector('.price').textContent);
+      var s=(!isNaN(q)&&!isNaN(p))? q*p : 0;
+      tr.querySelector('.sum').textContent=fmt(s)+' AZN';
+      ara+=s;
+    });
+    var el=parseNum(document.getElementById('elave').textContent)||0;
+    var en=parseNum(document.getElementById('endirim').textContent)||0;
+    var yek=ara+el-en;
+    if(yek<0) yek=0;
+    document.getElementById('araTot').textContent=fmt(ara)+' AZN';
+    document.getElementById('yekunTot').textContent=fmt(yek)+' AZN';
+    document.getElementById('noteTotal').textContent=fmt(yek)+' AZN';
+  }
+  
+  var saveT;
+  function scheduleSave(){
+    clearTimeout(saveT);
+    saveT=setTimeout(saveNow,800);
+  }
+  
+  function saveNow(){
+    try{
+      localStorage.setItem(KEY,invoice.innerHTML);
+      var h=document.getElementById('saveHint');
+      h.textContent='✓ Saxlanıldı';
+      h.style.color='#2ecc71';
+      setTimeout(function(){
+        h.textContent='✓ Mətni redaktə etmək üçün klikləyin. Sətir/sahə üzərinə gəldikdə «×» düyməsi görünəcək.';
+        h.style.color='#bdc3c7';
+      },2000);
+    }catch(e){
+      console.error('Saxlama xətası:',e);
+    }
+  }
+  
+  function exportToExcel(){
+    var rows=[];
+    // Header
+    rows.push(['MİRAN MMC - QİYMƏT TƏKLİFİ']);
+    rows.push(['Qaimə №:',document.querySelector('[data-sync="invno"]').textContent]);
+    rows.push(['Tarix:',document.querySelector('[data-sync="invdate"]').textContent]);
+    rows.push([]);
+    rows.push(['№','Məhsulun adı','Miqdar','Birlik','Qiymət (AZN)','Cəmi (AZN)']);
+    
+    // Data rows
+    tbody.querySelectorAll('tr').forEach(function(tr,i){
+      rows.push([
+        i+1,
+        tr.querySelector('.name').textContent,
+        parseNum(tr.querySelector('.qty').textContent),
+        tr.querySelector('.unit').textContent,
+        parseNum(tr.querySelector('.price').textContent),
+        parseNum(tr.querySelector('.sum').textContent)
+      ]);
+    });
+    
+    // Totals
+    rows.push([]);
+    rows.push(['Ara məbləğ:',document.getElementById('araTot').textContent]);
+    rows.push(['Əlavə:',document.getElementById('elave').textContent+' AZN']);
+    rows.push(['Endirim:',document.getElementById('endirim').textContent+' AZN']);
+    rows.push(['YEKUN:',document.getElementById('yekunTot').textContent]);
+    
+    // Create CSV
+    var csvContent=rows.map(function(row){
+      return row.map(function(cell){
+        var str=String(cell).replace(/"/g,'""');
+        if(str.indexOf(',')>=0 || str.indexOf('\n')>=0 || str.indexOf('"')>=0){
+          return '"'+str+'"';
+        }
+        return str;
+      }).join(';');
+    }).join('\n');
+    
+    // Add BOM for UTF-8
+    csvContent='\uFEFF'+csvContent;
+    
+    var blob=new Blob([csvContent],{type:'text/csv;charset=utf-8;'});
+    var link=document.createElement('a');
+    var url=URL.createObjectURL(blob);
+    link.setAttribute('href',url);
+    link.setAttribute('download','qaima_'+document.querySelector('[data-sync="invno"]').textContent+'.csv');
+    link.style.visibility='hidden';
+    document.body.appendChild(link);
+    link.click();
+    document.body.removeChild(link);
+  }
+  
+  function toggleDarkMode(){
+    document.body.classList.toggle('dark-mode');
+    var isDark=document.body.classList.contains('dark-mode');
+    try{
+      localStorage.setItem('miran_dark_mode',isDark?'1':'0');
+    }catch(e){}
+  }
+  
+  function clearTotals(){
+    document.getElementById('elave').textContent='0.00';
+    document.getElementById('endirim').textContent='0.00';
+    recalc();
+    scheduleSave();
+  }
+  
+  // Load saved state
+  var saved=null;
+  try{saved=localStorage.getItem(KEY);}catch(e){}
+  if(saved){
+    invoice.innerHTML=saved;
+  }else{
+    DEFAULTS.forEach(function(d){addRow(d);});
+  }
+  
+  // Load dark mode preference
+  try{
+    if(localStorage.getItem('miran_dark_mode')==='1'){
+      document.body.classList.add('dark-mode');
+    }
+  }catch(e){}
+  
+  recalc();
+  
+  // Event listeners
+  invoice.addEventListener('input',function(e){
+    var t=e.target;
+    if(t.closest('[contenteditable="true"]')){
+      var sync=t.closest('[data-sync]');
+      if(sync){
+        document.querySelectorAll('[data-sync="'+sync.dataset.sync+'"]').forEach(function(el){
+          if(el!==t) el.textContent=t.textContent;
+        });
+      }
+      recalc();
+      scheduleSave();
+    }
+  });
+  
+  invoice.addEventListener('click',function(e){
+    var delBtn=e.target.closest('.rowdel button');
+    if(delBtn){
+      var tr=delBtn.closest('tr');
+      if(tbody.querySelectorAll('tr').length>1){
+        tr.remove();
+        recalc();
+        scheduleSave();
+      }else{
+        alert('Ən azı bir sətir olmalıdır!');
+      }
+      return;
+    }
+    
+    if(e.target.closest('.delfield')){
+      e.target.closest('.frow').remove();
+      scheduleSave();
+      return;
+    }
+    
+    if(e.target.closest('.addrow')){
+      addRow(["Yeni məhsul","1","ədəd","0.00"]);
+      recalc();
+      scheduleSave();
+      return;
+    }
+    
+    if(e.target.closest('.addfield')){
+      var bbody=e.target.closest('.bbody');
+      var addFieldBtn=bbody.querySelector('.addfield');
+      var newRow=document.createElement('div');
+      newRow.className='frow';
+      newRow.innerHTML='<span class="flabel" contenteditable="true">Yeni sahə:</span><span class="fval" contenteditable="true"></span><button class="delfield no-print" title="Sahəni sil">×</button>';
+      addFieldBtn.parentNode.insertBefore(newRow, addFieldBtn);
+      scheduleSave();
+      return;
+    }
+  });
+  
+  // Double-click to duplicate row
+  tbody.addEventListener('dblclick',function(e){
+    var tr=e.target.closest('tr');
+    if(tr && !e.target.closest('[contenteditable="true"]')){
+      duplicateRow(tr.querySelector('.rowdel button'));
+    }
+  });
+  
+  // Context menu for duplicate
+  tbody.addEventListener('contextmenu',function(e){
+    var tr=e.target.closest('tr');
+    if(tr){
+      e.preventDefault();
+      if(confirm('Bu sətri klonlamaq istəyirsiniz?')){
+        duplicateRow(tr.querySelector('.rowdel button'));
+      }
+    }
+  });
+  
+  // Paste handler - plain text only
+  document.addEventListener('paste',function(e){
+    var editable=e.target.closest('[contenteditable="true"]');
+    if(editable){
+      e.preventDefault();
+      var text=(e.clipboardData||window.clipboardData).getData('text/plain');
+      document.execCommand('insertText',false,text);
+    }
+  });
+  
+  // Button handlers
+  document.getElementById('btnPrint').onclick=function(){window.print();};
+  document.getElementById('btnSave').onclick=saveNow;
+  document.getElementById('btnExport').onclick=exportToExcel;
+  document.getElementById('btnDark').onclick=toggleDarkMode;
+  document.getElementById('btnClearTotals').onclick=clearTotals;
+  document.getElementById('btnReset').onclick=function(){
+    if(confirm('Bütün dəyişiklikləri sıfırlamaq və ilkin şablona qayıtmaq istədiyinizə əminsiniz?')){
+      localStorage.removeItem(KEY);
+      location.reload();
+    }
+  };
+  
+  // Auto-update date on first load if no saved data
+  if(!saved){
+    var today=getCurrentDate();
+    document.querySelectorAll('[data-sync="invdate"]').forEach(function(el){
+      el.textContent=today;
+    });
+  }
+})();
+</script>
+</body>
+</html>
