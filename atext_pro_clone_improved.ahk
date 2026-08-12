@@ -66,15 +66,19 @@ Gui, Manager:Add, Button, x510 y5 w80 h25 gImportData, Импорт
 Gui, Manager:Add, Button, x600 y5 w80 h25 gShowStats, Статистика
 Gui, Manager:Add, Button, x690 y5 w80 h25 gToggleAlwaysOnTop, Поверх окон
 
+; Подсчет количества для заголовков
+catCount := Categories.Length()
+snipCount := Snippets.Length()
+
 ; 1 КОЛОНКА: Папки (Категории)
-Gui, Manager:Add, Text, x10 y45 w200 c888888, КАТЕГОРИИ (%Categories.MaxIndex()%):
+Gui, Manager:Add, Text, x10 y45 w200 c888888, КАТЕГОРИИ (%catCount%):
 Gui, Manager:Add, ListBox, x10 y65 w200 h420 vCatList gCatSelect -Multi, % GetCategoriesStr()
 Gui, Manager:Add, Button, x10 y495 w60 h25 gAddCategory, + Кат.
 Gui, Manager:Add, Button, x75 y495 w60 h25 gRenameCategory, F2
 Gui, Manager:Add, Button, x140 y495 w60 h25 gDeleteCategory, - Кат.
 
 ; 2 КОЛОНКА: Фрагменты
-Gui, Manager:Add, Text, x220 y45 w250 c888888, ФРАГМЕНТЫ (% Snippets.MaxIndex()%):
+Gui, Manager:Add, Text, x220 y45 w250 c888888, ФРАГМЕНТЫ (%snipCount%):
 Gui, Manager:Add, ListView, x220 y65 w250 h420 vSnipList gSnipSelect -Multi +Grid +AltSubmit +Report, Код|Превью|Исп.
 LV_ModifyCol(1, 60)
 LV_ModifyCol(2, 130)
@@ -102,7 +106,7 @@ Gui, Manager:Add, Button, x620 y475 w120 h45 gClearForm, Очистить
 Gui, Manager:Add, Button, x750 y475 w120 h45 gDeleteSnippet, Удалить
 
 ; Статус бар
-Gui, Manager:Add, StatusBar, , Готово | Шаблонов: % Snippets.MaxIndex()% | Категорий: % Categories.MaxIndex()%
+Gui, Manager:Add, StatusBar, , Готово | Шаблонов: %snipCount% | Категорий: %catCount%
 
 Gui, Manager:Show, w910 h540, aText Pro Clone - Менеджер
 return
@@ -147,7 +151,7 @@ For idx, item in Snippets {
     }
 }
 
-SB_SetText("Фильтр: " . LastSearchTerm . " | Найдено: " . CurrentViewMap.MaxIndex(), 1)
+SB_SetText("Фильтр: " . LastSearchTerm . " | Найдено: " . CurrentViewMap.Length(), 1)
 return
 
 CatSelect:
@@ -167,7 +171,7 @@ For idx, item in Snippets {
     }
 }
 
-SB_SetText("Категория: " . selectedCat . " | Всего: " . CurrentViewMap.MaxIndex(), 1)
+SB_SetText("Категория: " . selectedCat . " | Всего: " . CurrentViewMap.Length(), 1)
 return
 
 SnipSelect:
@@ -439,7 +443,7 @@ For i, stat in sortedStats {
     totalUses += stat.Count
 }
 
-Gui, Stats:Add, Text, x10 y450 c888888, Всего использований: %totalUses% | Всего шаблонов: % Snippets.MaxIndex()%
+Gui, Stats:Add, Text, x10 y450 c888888, Всего использований: %totalUses% | Всего шаблонов: % Snippets.Length()%
 Gui, Stats:Add, Button, x600 y445 w100 h30 gCloseStats, Закрыть
 Gui, Stats:Show,, Статистика использования
 return
@@ -514,7 +518,7 @@ For i, item in Snippets {
     }
 }
 
-if (SearchData.MaxIndex() > 0)
+if (SearchData.Length() > 0)
     LV_Modify(1, "Select Focus")
 else
     LV_Insert(1, "", "Ничего не найдено", "-", "-", "0")
@@ -530,7 +534,7 @@ return
 InsertSearch:
 Gui, Search:Submit
 Row := LV_GetNext(0)
-if (Row > 0 && Row <= SearchData.MaxIndex()) {
+if (Row > 0 && Row <= SearchData.Length()) {
     text := SearchData[Row].Text
     abbr := SearchData[Row].Abbr
     
@@ -564,7 +568,7 @@ Up::ControlSend, SysListView321, {Up}, Быстрый поиск
 Enter::GoSub, InsertSearch
 ^c::
     Row := LV_GetNext(0)
-    if (Row > 0 && Row <= SearchData.MaxIndex()) {
+    if (Row > 0 && Row <= SearchData.Length()) {
         Clipboard := SearchData[Row].Text
         TrayTip, Скопировано, Текст скопирован в буфер обмена, 1, 1
     }
@@ -744,7 +748,7 @@ RefreshUI() {
     }
     
     ; Обновление статус бара
-    SB_SetText("Шаблонов: " . Snippets.MaxIndex() . " | Категорий: " . Categories.MaxIndex(), 1)
+    SB_SetText("Шаблонов: " . Snippets.Length() . " | Категорий: " . Categories.Length(), 1)
 }
 
 ; ==================================================================
