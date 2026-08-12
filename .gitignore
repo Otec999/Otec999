@@ -1,1 +1,1 @@
-Nothing needs to be added to .gitignore since 'miran_invoice.html' is a source file and there are no build artifacts, dependencies, or temporary files in the changes.
+Nothing needs to be added to .gitignore since the only change is adding a single source file (.ahk) without any build artifacts, dependencies, or temporary files.
