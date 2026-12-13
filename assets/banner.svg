@@ -1,9 +1,9 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="300" viewBox="0 0 1280 300" role="img" aria-labelledby="title desc">
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="280" viewBox="0 0 1280 280" role="img" aria-labelledby="title desc">
   <title id="title">OTEC</title>
-  <desc id="desc">tg-desk-crm, kaznatok, Excel, and WPF.</desc>
-  <rect width="1280" height="300" fill="#12100e"/>
-  <rect width="4" height="300" fill="#c4a484"/>
-  <text x="56" y="78" fill="#c4a484" font-family="Segoe UI, 'Noto Sans', 'DejaVu Sans', sans-serif" font-size="13" letter-spacing="3.5">PYTHON · C# · TYPESCRIPT · RUBY</text>
-  <text x="52" y="168" fill="#f4efe6" font-family="Georgia, 'Iowan Old Style', 'Palatino Linotype', Palatino, serif" font-size="92" letter-spacing="6">OTEC</text>
-  <text x="56" y="220" fill="#d8cfc4" font-family="Segoe UI, 'Noto Sans', 'DejaVu Sans', sans-serif" font-size="20">tg-desk-crm · kaznatok · Excel · WPF</text>
+  <desc id="desc">tg-desk-crm, LuckySpin, and kaznatok.</desc>
+  <rect width="1280" height="280" fill="#f6f3ec"/>
+  <rect width="1280" height="4" fill="#1f4d3a"/>
+  <text x="56" y="78" fill="#1f4d3a" font-family="Segoe UI, 'Noto Sans', 'DejaVu Sans', sans-serif" font-size="13" letter-spacing="3.2">PYTHON · PHP · RUBY · TYPESCRIPT</text>
+  <text x="52" y="164" fill="#1c1915" font-family="Georgia, 'Iowan Old Style', 'Palatino Linotype', Palatino, serif" font-size="88" letter-spacing="4">OTEC</text>
+  <text x="56" y="214" fill="#3f3a33" font-family="Segoe UI, 'Noto Sans', 'DejaVu Sans', sans-serif" font-size="20">tg-desk-crm · LuckySpin · kaznatok</text>
 </svg>
