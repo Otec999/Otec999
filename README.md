@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="./assets/banner.jpg" width="100%" alt="OTEC — tg-desk-crm, kaznatok, Unified-LLM-API, Football Corner, Amazon Deals">
+<img src="./assets/banner.jpg" width="100%" alt="OTEC">
 
 </div>
 
