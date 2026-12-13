@@ -1,78 +1,29 @@
-<div align="center">
+[![Typing SVG](https://readme-typing-svg.demolab.com?size=18&color=2BF723&width=440&lines=Hello,+my+name+is+Samir.;%D0%9F%D1%80%D0%B8%D0%B2%D0%B5%D1%82,+%D0%BC%D0%B5%D0%BD%D1%8F+%D0%B7%D0%BE%D0%B2%D1%83%D1%82+%D0%A1%D0%B0%D0%BC%D0%B8%D1%80.;Salam,+m%C9%99nim+ad%C4%B1m+Samirdir.)](https://git.io/typing-svg)
 
-<img src="./assets/banner.jpg" width="100%" alt="OTEC">
+Hello, my name is Samir.  
+Привет, меня зовут Самир.  
+Salam, mənim adım Samirdir.
 
-[English](#english) · [Русский](#ru) · [Azərbaycan](#az)
+TG-Desk CRM · kaznatok · Python, Ruby, TypeScript
 
-</div>
+:chart_with_upwards_trend: Github stats · Статистика · Statistika
+---
+[![Most used languages](https://github-readme-stats.vercel.app/api/top-langs/?username=Otec999&layout=compact&theme=github_dark)](https://github.com/Otec999)
 
-<br>
+[![GitHub stats](https://github-readme-stats.vercel.app/api?username=Otec999&theme=github_dark)](https://github.com/Otec999)
+---
 
-<h2 id="english">English</h2>
-
-**[TG-Desk CRM](https://github.com/Otec999/tg-desk-crm)** turns one company Telegram account into a support desk: a shared queue, SLA, search, and the chat kept even if the client deletes a message.
-
-**[kaznatok](https://github.com/Otec999/kaznatok)** is a Ruby gem for a payment gateway: request signing, idempotency, a circuit breaker, and webhook checks. Standard library only.
-
-Open to offers.
-
-### Systems
-
-| Project | What it does | Stack |
-| --- | --- | --- |
-| [**tg-desk-crm**](https://github.com/Otec999/tg-desk-crm) | Shared queue, SLA, search, and the chat kept if the client deletes a message | FastAPI, React, PostgreSQL, Redis |
-| [**kaznatok**](https://github.com/Otec999/kaznatok) | Signing, idempotency, circuit breaker, webhook checks. Standard library only | Ruby |
-| [**Unified-LLM-API**](https://github.com/Otec999/Unified-LLM-API) | One OpenAI-compatible entry to DeepSeek and Qwen, with streaming and health checks | Node.js |
-| [**Football Corner**](https://github.com/Otec999/football-corner-ai) | Corner forecasts from form, tactics, head-to-head, and squad. PyQt6 and Telegram | Python, PyQt6 |
-| [**Amazon Deals**](https://github.com/Otec999/Amazon-Deals-Telegram-Bot) | Amazon.it deals with price and discount filters, a schedule, and a preview | Python |
-| [**KPI Dashboard**](https://github.com/Otec999/KPI_Dashboard_Master) | Excel KPI for several legal entities | Python, Excel |
-
-<br>
-
-[All repositories](https://github.com/Otec999?tab=repositories)
-
-<h2 id="ru">Русский</h2>
-
-**[TG-Desk CRM](https://github.com/Otec999/tg-desk-crm)** превращает один корпоративный Telegram-аккаунт в рабочее место поддержки: общая очередь, SLA, поиск и сохранение переписки, даже если клиент удалил сообщение у себя.
-
-**[kaznatok](https://github.com/Otec999/kaznatok)** — Ruby-гем платёжного шлюза: подпись запросов, идемпотентность, circuit breaker и проверка вебхуков. Только стандартная библиотека.
-
-Открыт к предложениям.
-
-### Системы
-
-| Проект | Что делает | Стек |
-| --- | --- | --- |
-| [**tg-desk-crm**](https://github.com/Otec999/tg-desk-crm) | Общая очередь, SLA, поиск и переписка, даже если клиент удалил сообщение | FastAPI, React, PostgreSQL, Redis |
-| [**kaznatok**](https://github.com/Otec999/kaznatok) | Подпись, идемпотентность, circuit breaker, проверка вебхуков. Только стандартная библиотека | Ruby |
-| [**Unified-LLM-API**](https://github.com/Otec999/Unified-LLM-API) | Один OpenAI-совместимый вход к DeepSeek и Qwen, со стримингом и проверкой доступности | Node.js |
-| [**Football Corner**](https://github.com/Otec999/football-corner-ai) | Прогноз угловых по форме, тактике, истории встреч и составу. PyQt6 и Telegram | Python, PyQt6 |
-| [**Amazon Deals**](https://github.com/Otec999/Amazon-Deals-Telegram-Bot) | Скидки Amazon.it: фильтр по цене и скидке, расписание и превью | Python |
-| [**KPI Dashboard**](https://github.com/Otec999/KPI_Dashboard_Master) | KPI в Excel по нескольким юридическим лицам | Python, Excel |
-
-<br>
-
-[Все репозитории](https://github.com/Otec999?tab=repositories)
-
-<h2 id="az">Azərbaycan</h2>
-
-**[TG-Desk CRM](https://github.com/Otec999/tg-desk-crm)** bir korporativ Telegram hesabını dəstək iş yerinə çevirir: ortaq növbə, SLA, axtarış və yazışma, müştəri mesajı öz tərəfində silsə belə saxlanılır.
-
-**[kaznatok](https://github.com/Otec999/kaznatok)** ödəniş şlüzünün Ruby gem-idir: sorğuların imzalanması, idempotentlik, circuit breaker və webhook yoxlanışı. Yalnız standart kitabxana.
-
-Təkliflərə açıqdır.
-
-### Sistemlər
-
-| Layihə | Nə edir | Stek |
-| --- | --- | --- |
-| [**tg-desk-crm**](https://github.com/Otec999/tg-desk-crm) | Ortaq növbə, SLA, axtarış və yazışma — müştəri mesajı silsə belə | FastAPI, React, PostgreSQL, Redis |
-| [**kaznatok**](https://github.com/Otec999/kaznatok) | İmza, idempotentlik, circuit breaker, webhook yoxlanışı. Yalnız standart kitabxana | Ruby |
-| [**Unified-LLM-API**](https://github.com/Otec999/Unified-LLM-API) | DeepSeek və Qwen üçün vahid OpenAI-uyğun giriş, striminq və sağlamlıq yoxlanışı | Node.js |
-| [**Football Corner**](https://github.com/Otec999/football-corner-ai) | Künc zərbələrinin proqnozu: forma, taktika, qarşılaşma tarixçəsi, heyət. PyQt6 və Telegram | Python, PyQt6 |
-| [**Amazon Deals**](https://github.com/Otec999/Amazon-Deals-Telegram-Bot) | Amazon.it endirimləri: qiymət və endirim filtri, qrafik və önbaxış | Python |
-| [**KPI Dashboard**](https://github.com/Otec999/KPI_Dashboard_Master) | Bir neçə hüquqi şəxs üçün Excel KPI | Python, Excel |
-
-<br>
-
-[Bütün repozitoriyalar](https://github.com/Otec999?tab=repositories)
+:computer: Skills · Навыки · Bacarıqlar
+---
+<p>
+  <img width="48" height="48" src="https://img.icons8.com/color/48/python--v1.png" alt="Python"/>
+  <img width="48" height="48" src="https://img.icons8.com/color/48/000000/c-sharp-logo-2.png" alt="C#"/>
+  <img width="48" height="48" src="https://img.icons8.com/color/48/typescript.png" alt="TypeScript"/>
+  <img width="48" height="48" src="https://img.icons8.com/color/48/javascript--v1.png" alt="JavaScript"/>
+  <img width="48" height="48" src="https://img.icons8.com/color/48/ruby-programming-language.png" alt="Ruby"/>
+  <img width="48" height="48" src="https://img.icons8.com/color/48/react-native.png" alt="React"/>
+  <img width="48" height="48" src="https://img.icons8.com/color/48/nodejs.png" alt="Node.js"/>
+  <img width="48" height="48" src="https://img.icons8.com/color/48/postgreesql.png" alt="PostgreSQL"/>
+  <img width="48" height="48" src="https://img.icons8.com/color/48/redis.png" alt="Redis"/>
+  <img width="48" height="48" src="https://img.icons8.com/color/48/000000/git.png" alt="Git"/>
+</p>
