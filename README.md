@@ -2,9 +2,9 @@
 
 :chart_with_upwards_trend: Github stats · Статистика · Statistika
 ---
-[![Most used languages](https://github-readme-stats.vercel.app/api/top-langs/?username=Otec999&layout=compact&theme=github_dark)](https://github.com/Otec999)
+[![Most used languages](https://github-readme-stats.vercel.app/api/top-langs/?username=Otec999&layout=compact&theme=catppuccin_latte)](https://github.com/Otec999)
 
-[![GitHub stats](https://github-readme-stats.vercel.app/api?username=Otec999&theme=github_dark)](https://github.com/Otec999)
+[![GitHub stats](https://github-readme-stats.vercel.app/api?username=Otec999&theme=catppuccin_latte)](https://github.com/Otec999)
 ---
 
 :computer: Skills · Навыки · Bacarıqlar
