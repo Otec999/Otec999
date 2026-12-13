@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="400" viewBox="0 0 1280 400" role="img" aria-labelledby="title desc">
+  <title id="title">OTEC</title>
+  <desc id="desc">Python, desktop, data, and automation.</desc>
+  <rect width="1280" height="400" fill="#12100e"/>
+  <rect width="7" height="400" fill="#c4a484"/>
+  <g fill="none" stroke="#c4a484" stroke-width="1.25">
+    <rect x="892" y="58" width="308" height="284" opacity="0.9"/>
+    <rect x="928" y="94" width="236" height="212" opacity="0.55"/>
+    <rect x="964" y="130" width="164" height="140" opacity="0.35"/>
+  </g>
+  <path d="M964 200 H1128" stroke="#c4a484" stroke-width="1" opacity="0.45"/>
+  <text x="72" y="108" fill="#c4a484" font-family="Georgia, 'Iowan Old Style', 'Palatino Linotype', Palatino, serif" font-size="15" letter-spacing="7">SOFTWARE ENGINEER</text>
+  <text x="68" y="214" fill="#f3eee6" font-family="Georgia, 'Iowan Old Style', 'Palatino Linotype', Palatino, serif" font-size="112" letter-spacing="12">OTEC</text>
+  <text x="72" y="268" fill="#d9d0c5" font-family="Georgia, 'Iowan Old Style', 'Palatino Linotype', Palatino, serif" font-size="22" letter-spacing="0.6">Python · Desktop · Data · Automation</text>
+  <text x="72" y="332" fill="#8d8276" font-family="Georgia, 'Iowan Old Style', 'Palatino Linotype', Palatino, serif" font-size="15" letter-spacing="3.2">OPEN TO WORK</text>
+</svg>
