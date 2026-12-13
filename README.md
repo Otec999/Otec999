@@ -2,7 +2,7 @@
 
 <img src="./assets/banner.jpg" width="100%" alt="OTEC">
 
-[English](#english) | [Русский](#ru) | [Azərbaycan](#az)
+[English](#english) · [Русский](#ru) · [Azərbaycan](#az)
 
 </div>
 
@@ -25,6 +25,7 @@ Open to offers.
 | [**Unified-LLM-API**](https://github.com/Otec999/Unified-LLM-API) | One OpenAI-compatible entry to DeepSeek and Qwen, with streaming and health checks | Node.js |
 | [**Football Corner**](https://github.com/Otec999/football-corner-ai) | Corner forecasts from form, tactics, head-to-head, and squad. PyQt6 and Telegram | Python, PyQt6 |
 | [**Amazon Deals**](https://github.com/Otec999/Amazon-Deals-Telegram-Bot) | Amazon.it deals with price and discount filters, a schedule, and a preview | Python |
+| [**KPI Dashboard**](https://github.com/Otec999/KPI_Dashboard_Master) | Excel KPI for several legal entities | Python, Excel |
 
 <br>
 
@@ -44,9 +45,10 @@ Open to offers.
 | --- | --- | --- |
 | [**tg-desk-crm**](https://github.com/Otec999/tg-desk-crm) | Общая очередь, SLA, поиск и переписка, даже если клиент удалил сообщение | FastAPI, React, PostgreSQL, Redis |
 | [**kaznatok**](https://github.com/Otec999/kaznatok) | Подпись, идемпотентность, circuit breaker, проверка вебхуков. Только стандартная библиотека | Ruby |
-| [**Unified-LLM-API**](https://github.com/Otec999/Unified-LLM-API) | Один OpenAI-совместимый вход к DeepSeek и Qwen, стриминг и проверка доступности | Node.js |
+| [**Unified-LLM-API**](https://github.com/Otec999/Unified-LLM-API) | Один OpenAI-совместимый вход к DeepSeek и Qwen, со стримингом и проверкой доступности | Node.js |
 | [**Football Corner**](https://github.com/Otec999/football-corner-ai) | Прогноз угловых по форме, тактике, истории встреч и составу. PyQt6 и Telegram | Python, PyQt6 |
 | [**Amazon Deals**](https://github.com/Otec999/Amazon-Deals-Telegram-Bot) | Скидки Amazon.it: фильтр по цене и скидке, расписание и превью | Python |
+| [**KPI Dashboard**](https://github.com/Otec999/KPI_Dashboard_Master) | KPI в Excel по нескольким юридическим лицам | Python, Excel |
 
 <br>
 
@@ -66,9 +68,10 @@ Təkliflərə açıqdır.
 | --- | --- | --- |
 | [**tg-desk-crm**](https://github.com/Otec999/tg-desk-crm) | Ortaq növbə, SLA, axtarış və yazışma — müştəri mesajı silsə belə | FastAPI, React, PostgreSQL, Redis |
 | [**kaznatok**](https://github.com/Otec999/kaznatok) | İmza, idempotentlik, circuit breaker, webhook yoxlanışı. Yalnız standart kitabxana | Ruby |
-| [**Unified-LLM-API**](https://github.com/Otec999/Unified-LLM-API) | DeepSeek və Qwen üçün vahid OpenAI-uyğun giriş, striminq və əlçatanlıq yoxlanışı | Node.js |
+| [**Unified-LLM-API**](https://github.com/Otec999/Unified-LLM-API) | DeepSeek və Qwen üçün vahid OpenAI-uyğun giriş, striminq və sağlamlıq yoxlanışı | Node.js |
 | [**Football Corner**](https://github.com/Otec999/football-corner-ai) | Künc zərbələrinin proqnozu: forma, taktika, qarşılaşma tarixçəsi, heyət. PyQt6 və Telegram | Python, PyQt6 |
 | [**Amazon Deals**](https://github.com/Otec999/Amazon-Deals-Telegram-Bot) | Amazon.it endirimləri: qiymət və endirim filtri, qrafik və önbaxış | Python |
+| [**KPI Dashboard**](https://github.com/Otec999/KPI_Dashboard_Master) | Bir neçə hüquqi şəxs üçün Excel KPI | Python, Excel |
 
 <br>
 
